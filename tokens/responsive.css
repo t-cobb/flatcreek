@@ -10,6 +10,13 @@
 
   /* Content before secondary navigation on narrow screens. */
   .fc-project-layout { flex-direction: column !important; gap: var(--space-8) !important; }
+  /* In the stacked layout the article must take the column's width. With the
+     desktop `align-items: flex-start` it shrink-wraps to its widest content
+     instead, so the Thaw Wells funding table (min-width 460px) made the
+     article wider than a phone screen, widened the whole page and left text
+     running off the right edge. */
+  .fc-project-layout { align-items: stretch !important; }
+  .fc-project-layout > section { width: 100%; }
   .fc-project-rail {
     order: 2;
     position: static !important;
@@ -66,6 +73,13 @@
   .fc-banner > span:first-child { margin-top: 0.4em; }
 
   figure { margin-left: 0 !important; margin-right: 0 !important; }
+
+  /* Let in-article tables fit the screen (the organization column wraps)
+     rather than holding a desktop minimum width; their wrapper still scrolls
+     sideways if a table can't fit. */
+  .fc-project-layout table { min-width: 0 !important; }
+  .fc-project-layout th,
+  .fc-project-layout td { padding-left: var(--space-2) !important; padding-right: var(--space-2) !important; }
 }
 
 /* ---------- Small phone ---------- */
